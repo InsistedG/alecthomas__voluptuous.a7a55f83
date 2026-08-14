@@ -570,14 +570,6 @@ class Schema(object):
             if not isinstance(data, seq_type):
                 raise er.SequenceTypeInvalid('expected a %s' % seq_type_name, path)
 
-            # Empty seq schema, reject any data.
-            if not schema:
-                if data:
-                    raise er.MultipleInvalid(
-                        [er.ValueInvalid('not a valid value', path if path else data)]
-                    )
-                return data
-
             out = []
             invalid = None
             errors = []
