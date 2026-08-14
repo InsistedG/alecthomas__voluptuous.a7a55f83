@@ -585,18 +585,6 @@ class Schema(object):
             for i, value in enumerate(data):
                 index_path = path + [i]
                 invalid = None
-                for validate in _compiled:
-                    try:
-                        cval = validate(index_path, value)
-                        if cval is not Remove:  # do not include Remove values
-                            out.append(cval)
-                        break
-                    except er.Invalid as e:
-                        if len(e.path) > len(index_path):
-                            raise
-                        invalid = e
-                else:
-                    errors.append(invalid)
             if errors:
                 raise er.MultipleInvalid(errors)
 
