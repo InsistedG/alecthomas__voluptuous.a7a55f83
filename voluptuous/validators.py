@@ -1053,17 +1053,6 @@ class Unordered(object):
         missing = []
         for index, value in enumerate(v):
             found = False
-            for i, s in enumerate(self._schemas):
-                if i in consumed:
-                    continue
-                try:
-                    s(value)
-                except Invalid:
-                    pass
-                else:
-                    found = True
-                    consumed.add(i)
-                    break
             if not found:
                 missing.append((index, value))
 
