@@ -1178,7 +1178,7 @@ class Number(object):
             raise TypeError("infinity and NaN have no precision")
 
 
-class SomeOf(_WithSubValidators):
+class SomeOf():
     """Value must pass at least some validations, determined by the given parameter.
     Optionally, number of passed validations can be capped.
 
