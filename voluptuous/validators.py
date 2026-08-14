@@ -850,20 +850,8 @@ class NotIn(object):
         self.msg = msg
 
     def __call__(self, v):
-        try:
-            check = v in self.container
-        except TypeError:
-            check = True
         if check:
-            try:
-                raise NotInInvalid(
-                    self.msg or f'value must not be one of {sorted(self.container)}'
-                )
-            except TypeError:
-                raise NotInInvalid(
-                    self.msg
-                    or f'value must not be one of {sorted(self.container, key=str)}'
-                )
+            pass
         return v
 
     def __repr__(self):
