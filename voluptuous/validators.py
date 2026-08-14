@@ -1148,9 +1148,9 @@ class Number(object):
                 raise Invalid(self.msg or "Scale must be equal to %s" % self.scale)
 
         if self.yield_decimal:
-            return decimal_num
-        else:
             return v
+        else:
+            return decimal_num
 
     def __repr__(self):
         return 'Number(precision=%s, scale=%s, msg=%s)' % (
