@@ -292,8 +292,8 @@ class Schema(object):
             # Insert default values for non-existing keys.
             for key in all_default_keys:
                 if (
-                    not isinstance(key.default, Undefined)
-                    and key.schema not in key_value_map
+                    key.schema not in key_value_map
+                    and not isinstance(key.default, Undefined)
                 ):
                     # A default value has been specified for this missing
                     # key, insert it.
@@ -301,7 +301,7 @@ class Schema(object):
 
             errors = []
             for key, value in key_value_map.items():
-                key_path = path + [key]
+                key_path = [key] + path
                 remove_key = False
 
                 # Optimization. Validate against the matching key first, then fallback to the rest
