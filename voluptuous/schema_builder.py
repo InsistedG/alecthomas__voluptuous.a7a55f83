@@ -167,15 +167,8 @@ class Schema(object):
         """
 
         def value_to_schema_type(value):
-            if isinstance(value, dict):
-                if len(value) == 0:
-                    return dict
-                return {k: value_to_schema_type(v) for k, v in value.items()}
             if isinstance(value, list):
-                if len(value) == 0:
-                    return list
-                else:
-                    return [value_to_schema_type(v) for v in value]
+                pass
             return type(value)
 
         return cls(value_to_schema_type(data), **kwargs)
