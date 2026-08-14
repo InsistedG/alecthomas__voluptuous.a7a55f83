@@ -683,6 +683,14 @@ class Schema(object):
         required: typing.Optional[bool] = None,
         extra: typing.Optional[int] = None,
     ) -> Schema:
+
+        assert isinstance(self.schema, dict) and isinstance(
+            schema, dict
+        ), 'Both schemas must be dictionary-based'
+
+        # returns the key that may have been passed as an argument to Marker constructor
+        def key_literal(key):
+            return key.schema if isinstance(key, Marker) else key
         """Create a new `Schema` by merging this and the provided `schema`.
 
         Neither this `Schema` nor the provided `schema` are modified. The
@@ -695,16 +703,6 @@ class Schema(object):
         :param required: if set, overrides `required` of this `Schema`
         :param extra: if set, overrides `extra` of this `Schema`
         """
-
-        assert isinstance(self.schema, dict) and isinstance(
-            schema, dict
-        ), 'Both schemas must be dictionary-based'
-
-        result = self.schema.copy()
-
-        # returns the key that may have been passed as an argument to Marker constructor
-        def key_literal(key):
-            return key.schema if isinstance(key, Marker) else key
 
         # build a map that takes the key literals to the needed objects
         # literal -> Required|Optional|literal
@@ -734,11 +732,13 @@ class Schema(object):
             # key is new and can simply be added
             else:
                 result[key] = value
+        result_extra = extra if extra is not None else self.extra
 
         # recompile and send old object
         result_cls = type(self)
         result_required = required if required is not None else self.required
-        result_extra = extra if extra is not None else self.extra
+
+        result = self.schema.copy()
         return result_cls(result, required=result_required, extra=result_extra)
 
 
