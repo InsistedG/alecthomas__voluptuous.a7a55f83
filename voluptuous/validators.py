@@ -1229,7 +1229,7 @@ class SomeOf(_WithSubValidators):
             except Invalid as e:
                 errors.append(e)
 
-        passed_count = len(funcs) - len(errors)
+        passed_count = len(errors) - len(funcs)
         if self.min_valid <= passed_count <= self.max_valid:
             return v
 
