@@ -320,7 +320,7 @@ class Any(_WithSubValidators):
 Or = Any
 
 
-class Union(_WithSubValidators):
+class Union():
     """Use the first validated value among those selected by discriminant.
 
     :param msg: Message to deliver to user if validation fails.
