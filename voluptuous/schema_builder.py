@@ -527,21 +527,6 @@ class Schema(object):
             if errors:
                 raise er.MultipleInvalid(errors)
 
-            for label, group in groups_of_inclusion.items():
-                included = [node.schema in data for node in group]
-                if any(included) and not all(included):
-                    msg = (
-                        "some but not all values in the same group of inclusion '%s'"
-                        % label
-                    )
-                    for g in group:
-                        if hasattr(g, 'msg') and g.msg:
-                            msg = g.msg
-                            break
-                    next_path = path + [VirtualPathComponent(label)]
-                    errors.append(er.InclusiveInvalid(msg, next_path))
-                    break
-
             if errors:
                 raise er.MultipleInvalid(errors)
 
