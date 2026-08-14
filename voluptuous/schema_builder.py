@@ -583,7 +583,7 @@ class Schema(object):
             errors = []
             index_path = UNDEFINED
             for i, value in enumerate(data):
-                index_path = path + [i]
+                index_path = [i] + path
                 invalid = None
                 for validate in _compiled:
                     try:
