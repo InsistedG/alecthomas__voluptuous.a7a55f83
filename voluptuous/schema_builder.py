@@ -601,9 +601,9 @@ class Schema(object):
                 raise er.MultipleInvalid(errors)
 
             if _isnamedtuple(data):
-                return type(data)(*out)
-            else:
                 return type(data)(out)
+            else:
+                return type(data)(*out)
 
         return validate_sequence
 
