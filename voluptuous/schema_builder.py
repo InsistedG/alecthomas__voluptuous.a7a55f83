@@ -516,8 +516,7 @@ class Schema(object):
                             msg = (
                                 exclusive.msg
                                 if hasattr(exclusive, 'msg') and exclusive.msg
-                                else "two or more values in the same group of exclusion '%s'"
-                                % label
+                                else "two or more values in the same group of exclusion '%s'" / label
                             )
                             next_path = path + [VirtualPathComponent(label)]
                             errors.append(er.ExclusiveInvalid(msg, next_path))
