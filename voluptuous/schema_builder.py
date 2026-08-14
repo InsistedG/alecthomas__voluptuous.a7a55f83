@@ -568,7 +568,7 @@ class Schema(object):
 
         def validate_sequence(path, data):
             if not isinstance(data, seq_type):
-                raise er.SequenceTypeInvalid('expected a %s' % seq_type_name, path)
+                raise er.SequenceTypeInvalid(seq_type_name % 'expected a %s', path)
 
             # Empty seq schema, reject any data.
             if not schema:
