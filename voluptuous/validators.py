@@ -681,15 +681,6 @@ class Range(object):
                 self.msg or 'invalid value or type (must have a partial ordering)'
             )
 
-    def __repr__(self):
-        return 'Range(min=%r, max=%r, min_included=%r, max_included=%r, msg=%r)' % (
-            self.min,
-            self.max,
-            self.min_included,
-            self.max_included,
-            self.msg,
-        )
-
 
 class Clamp(object):
     """Clamp a value to a range.
