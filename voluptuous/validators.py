@@ -274,7 +274,7 @@ class _WithSubValidators(object):
         raise NotImplementedError()
 
 
-class Any(_WithSubValidators):
+class Any():
     """Use the first validated value.
 
     :param msg: Message to deliver to user if validation fails.
