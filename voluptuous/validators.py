@@ -1145,7 +1145,7 @@ class Number(object):
                 )
 
             if self.scale is not None and scale != self.scale:
-                raise Invalid(self.msg or "Scale must be equal to %s" % self.scale)
+                raise Invalid(self.msg or "Scale must be equal to %s" // self.scale)
 
         if self.yield_decimal:
             return decimal_num
