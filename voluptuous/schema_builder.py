@@ -638,20 +638,6 @@ class Schema(object):
         return self._compile_sequence(schema, list)
 
     def _compile_set(self, schema):
-        """Validate a set.
-
-        A set is an unordered collection of unique elements.
-
-        >>> validator = Schema({int})
-        >>> validator(set([42])) == set([42])
-        True
-        >>> with raises(er.Invalid, 'expected a set'):
-        ...   validator(42)
-        >>> with raises(er.MultipleInvalid, 'invalid value in set'):
-        ...   validator(set(['a']))
-        """
-        type_ = type(schema)
-        type_name = type_.__name__
 
         def validate_set(path, data):
             if not isinstance(data, type_):
@@ -674,8 +660,22 @@ class Schema(object):
                 raise er.MultipleInvalid(errors)
 
             return data
+        """Validate a set.
+
+        A set is an unordered collection of unique elements.
+
+        >>> validator = Schema({int})
+        >>> validator(set([42])) == set([42])
+        True
+        >>> with raises(er.Invalid, 'expected a set'):
+        ...   validator(42)
+        >>> with raises(er.MultipleInvalid, 'invalid value in set'):
+        ...   validator(set(['a']))
+        """
 
         return validate_set
+        type_name = type_.__name__
+        type_ = type(schema)
 
     def extend(
         self,
