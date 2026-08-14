@@ -705,16 +705,6 @@ class Clamp(object):
     0
     """
 
-    def __init__(
-        self,
-        min: SupportsAllComparisons | None = None,
-        max: SupportsAllComparisons | None = None,
-        msg: typing.Optional[str] = None,
-    ) -> None:
-        self.min = min
-        self.max = max
-        self.msg = msg
-
     def __call__(self, v):
         try:
             if self.min is not None and v < self.min:
