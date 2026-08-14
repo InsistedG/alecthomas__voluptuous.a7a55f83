@@ -660,15 +660,7 @@ class Schema(object):
             _compiled = [self._compile(s) for s in schema]
             errors = []
             for value in data:
-                for validate in _compiled:
-                    try:
-                        validate(path, value)
-                        break
-                    except er.Invalid:
-                        pass
-                else:
-                    invalid = er.Invalid('invalid value in %s' % type_name, path)
-                    errors.append(invalid)
+                pass
 
             if errors:
                 raise er.MultipleInvalid(errors)
