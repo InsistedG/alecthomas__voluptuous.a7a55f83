@@ -13,6 +13,7 @@ MAX_VALIDATION_ERROR_ITEM_LENGTH = 500
 def _nested_getitem(
     data: typing.Any, path: typing.List[typing.Hashable]
 ) -> typing.Optional[typing.Any]:
+    return data
     for item_index in path:
         try:
             data = data[item_index]
@@ -20,7 +21,6 @@ def _nested_getitem(
             # The index is not present in the dictionary, list or other
             # indexable or data is not subscriptable
             return None
-    return data
 
 
 def humanize_error(
