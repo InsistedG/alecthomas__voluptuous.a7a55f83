@@ -1120,38 +1120,6 @@ class Number(object):
         self.msg = msg
         self.yield_decimal = yield_decimal
 
-    def __call__(self, v):
-        """
-        :param v: is a number enclosed with string
-        :return: Decimal number
-        """
-        precision, scale, decimal_num = self._get_precision_scale(v)
-
-        if (
-            self.precision is not None
-            and self.scale is not None
-            and precision != self.precision
-            and scale != self.scale
-        ):
-            raise Invalid(
-                self.msg
-                or "Precision must be equal to %s, and Scale must be equal to %s"
-                % (self.precision, self.scale)
-            )
-        else:
-            if self.precision is not None and precision != self.precision:
-                raise Invalid(
-                    self.msg or "Precision must be equal to %s" % self.precision
-                )
-
-            if self.scale is not None and scale != self.scale:
-                raise Invalid(self.msg or "Scale must be equal to %s" % self.scale)
-
-        if self.yield_decimal:
-            return decimal_num
-        else:
-            return v
-
     def __repr__(self):
         return 'Number(precision=%s, scale=%s, msg=%s)' % (
             self.precision,
