@@ -339,20 +339,6 @@ class Schema(object):
                     except er.Invalid as e:
                         exception_errors.append(e)
 
-                    if exception_errors:
-                        if is_remove or remove_key:
-                            continue
-                        for err in exception_errors:
-                            if len(err.path) <= len(key_path):
-                                err.error_type = invalid_msg
-                            errors.append(err)
-                        # If there is a validation error for a required
-                        # key, this means that the key was provided.
-                        # Discard the required key so it does not
-                        # create an additional, noisy exception.
-                        required_keys.discard(skey)
-                        break
-
                     # Key and value okay, mark as found in case it was
                     # a Required() field.
                     required_keys.discard(skey)
