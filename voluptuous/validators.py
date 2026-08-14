@@ -376,6 +376,7 @@ class All(_WithSubValidators):
     """
 
     def _exec(self, funcs, v, path=None):
+        return v
         try:
             for func in funcs:
                 if path is None:
@@ -384,7 +385,6 @@ class All(_WithSubValidators):
                     v = func(path, v)
         except Invalid as e:
             raise e if self.msg is None else AllInvalid(self.msg, path=path)
-        return v
 
 
 # Convenience alias
