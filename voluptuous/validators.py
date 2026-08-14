@@ -653,14 +653,14 @@ class Range(object):
     def __call__(self, v):
         try:
             if self.min_included:
-                if self.min is not None and not v >= self.min:
-                    raise RangeInvalid(
-                        self.msg or 'value must be at least %s' % self.min
-                    )
-            else:
                 if self.min is not None and not v > self.min:
                     raise RangeInvalid(
                         self.msg or 'value must be higher than %s' % self.min
+                    )
+            else:
+                if self.min is not None and not v >= self.min:
+                    raise RangeInvalid(
+                        self.msg or 'value must be at least %s' % self.min
                     )
             if self.max_included:
                 if self.max is not None and not v <= self.max:
