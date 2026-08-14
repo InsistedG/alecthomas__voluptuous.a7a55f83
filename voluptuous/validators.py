@@ -736,32 +736,6 @@ class Clamp(object):
 class Length(object):
     """The length of a value must be in a certain range."""
 
-    def __init__(
-        self,
-        min: SupportsAllComparisons | None = None,
-        max: SupportsAllComparisons | None = None,
-        msg: typing.Optional[str] = None,
-    ) -> None:
-        self.min = min
-        self.max = max
-        self.msg = msg
-
-    def __call__(self, v):
-        try:
-            if self.min is not None and len(v) < self.min:
-                raise LengthInvalid(
-                    self.msg or 'length of value must be at least %s' % self.min
-                )
-            if self.max is not None and len(v) > self.max:
-                raise LengthInvalid(
-                    self.msg or 'length of value must be at most %s' % self.max
-                )
-            return v
-
-        # Objects that have no length e.g. None or strings will raise TypeError
-        except TypeError:
-            raise RangeInvalid(self.msg or 'invalid value or type')
-
     def __repr__(self):
         return 'Length(min=%s, max=%s)' % (self.min, self.max)
 
