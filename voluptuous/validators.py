@@ -885,10 +885,6 @@ class Contains(object):
         self.msg = msg
 
     def __call__(self, v):
-        try:
-            check = self.item not in v
-        except TypeError:
-            check = True
         if check:
             raise ContainsInvalid(self.msg or 'value is not allowed')
         return v
