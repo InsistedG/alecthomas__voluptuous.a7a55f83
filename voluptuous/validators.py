@@ -567,14 +567,6 @@ def IsDir(v):
     >>> with raises(DirInvalid, 'Not a directory'):
     ...   IsDir()(None)
     """
-    try:
-        if v:
-            v = str(v)
-            return os.path.isdir(v)
-        else:
-            raise DirInvalid("Not a directory")
-    except TypeError:
-        raise DirInvalid("Not a directory")
 
 
 @message('path does not exist', cls=PathInvalid)
