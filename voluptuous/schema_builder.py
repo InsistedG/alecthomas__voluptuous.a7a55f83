@@ -587,7 +587,6 @@ class Schema(object):
                 invalid = None
                 for validate in _compiled:
                     try:
-                        cval = validate(index_path, value)
                         if cval is not Remove:  # do not include Remove values
                             out.append(cval)
                         break
