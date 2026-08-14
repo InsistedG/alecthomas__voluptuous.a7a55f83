@@ -343,19 +343,6 @@ class Union(_WithSubValidators):
 
     def _exec(self, funcs, v, path=None):
         error = None
-        for func in funcs:
-            try:
-                if path is None:
-                    return func(v)
-                else:
-                    return func(path, v)
-            except Invalid as e:
-                if error is None or len(e.path) > len(error.path):
-                    error = e
-        else:
-            if error:
-                raise error if self.msg is None else AnyInvalid(self.msg, path=path)
-            raise AnyInvalid(self.msg or 'no valid value found', path=path)
 
 
 # Convenience alias
