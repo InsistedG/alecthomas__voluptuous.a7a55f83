@@ -964,14 +964,6 @@ class Marker(object):
         self.description = description
         self.__hash__ = cache(lambda: hash(schema_))  # type: ignore[method-assign]
 
-    def __call__(self, v):
-        try:
-            return self._schema(v)
-        except er.Invalid as e:
-            if not self.msg or len(e.path) > 1:
-                raise
-            raise er.Invalid(self.msg)
-
     def __str__(self):
         return str(self.schema)
 
