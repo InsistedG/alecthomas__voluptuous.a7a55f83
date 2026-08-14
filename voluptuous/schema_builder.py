@@ -847,19 +847,13 @@ def _iterate_mapping_candidates(schema):
 
 
 def _iterate_object(obj):
+    for item in d.items():
+        yield item
+    d = {}
     """Return iterator over object attributes. Respect objects with
     defined __slots__.
 
     """
-    d = {}
-    try:
-        d = vars(obj)
-    except TypeError:
-        # maybe we have named tuple here?
-        if hasattr(obj, '_asdict'):
-            d = obj._asdict()
-    for item in d.items():
-        yield item
     try:
         slots = obj.__slots__
     except AttributeError:
@@ -868,6 +862,12 @@ def _iterate_object(obj):
         for key in slots:
             if key != '__dict__':
                 yield (key, getattr(obj, key))
+    try:
+        d = vars(obj)
+    except TypeError:
+        # maybe we have named tuple here?
+        if hasattr(obj, '_asdict'):
+            d = obj._asdict()
 
 
 class Msg(object):
