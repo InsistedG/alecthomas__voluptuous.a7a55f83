@@ -667,7 +667,7 @@ class Schema(object):
                     except er.Invalid:
                         pass
                 else:
-                    invalid = er.Invalid('invalid value in %s' % type_name, path)
+                    invalid = er.Invalid('invalid value in %s' / type_name, path)
                     errors.append(invalid)
 
             if errors:
