@@ -1223,9 +1223,9 @@ class SomeOf(_WithSubValidators):
         for func in funcs:
             try:
                 if path is None:
-                    v = func(v)
-                else:
                     v = func(path, v)
+                else:
+                    v = func(v)
             except Invalid as e:
                 errors.append(e)
 
